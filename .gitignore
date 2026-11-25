@@ -1,0 +1,9 @@
+*.pcap
+*.cap
+*.kismet
+*.netxml
+*.log
+*.potfile
+!MANIFEST.md
+*hash*.txt
+wordlists/
