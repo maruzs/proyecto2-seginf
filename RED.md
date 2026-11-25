@@ -41,18 +41,47 @@ La NIC NAT del atacante es solo para instalar paquetes. **El ataque viaja siempr
 | Contraseña del AP (débil, solo lab) | ________________ | la eliges tú |
 | Contraseña endurecida | ________________ | la eliges tú |
 
-## Nombres reales de las interfaces
+## Nombres reales de las interfaces (verificado 2026-11-25)
 
-Rellénalos tú; no los asumas, porque VBox cambia el orden según el modelo de tarjeta:
-
-| VM | Interfaz | Nombre real (`ip -br a`) |
+| VM | Interfaz | Nombre real |
 |---|---|---|
-| parrot | NAT | __________ |
-| parrot | intnet | __________ |
-| parrot | radios hwsim | __________ |
-| lab-gw | NAT | __________ |
-| lab-gw | intnet | __________ |
-| lab-victim | intnet | __________ |
+| parrot | NAT Network (`NatNetwork`) | `enp0s3` (por confirmar) |
+| parrot | intnet-lab | `enp0s8` |
+| parrot | radios hwsim | `wlan0`…`wlan3` (aún no cargadas) |
+| lab-gw | NAT | `enp0s3` |
+| lab-gw | intnet-lab | `enp0s8` |
+| lab-victim | NAT | `enp0s3` |
+| lab-victim | intnet-lab | `enp0s8` |
+
+## Accesos
+
+| Desde | Hacia | Comando |
+|---|---|---|
+| Arch (host) | lab-victim | `ssh -p 2222 vboxuser@127.0.0.1` |
+| Arch (host) | lab-gw | `ssh -p 2223 vboxuser@127.0.0.1` |
+| parrot | lab-victim | `ssh vboxuser@10.10.10.20` |
+| parrot | lab-gw | `ssh vboxuser@10.10.10.1` |
+
+Usuario de ambas Debian: **`vboxuser`** (no `lab`). Las VMs se arrancan en headless con
+`VBoxManage startvm <vm> --type headless` y se apagan con `VBoxManage controlvm <vm> acpipowerbutton`.
+
+## Estado de los servicios (lab-gw)
+
+| Servicio | Estado |
+|---|---|
+| Apache + PHP 8.4 (mod_php) | activo, sirve `/dvwa` con 301 hacia `/dvwa/` |
+| MariaDB | instalado, DVWA aún sin configurar (Ej.3) |
+| nginx | instalado pero **deshabilitado** (competía por el puerto 80) |
+| dnsmasq | instalado, sin configurar |
+| NAT (MASQUERADE + FORWARD) | activo y persistido con `netfilter-persistent` |
+| `ip_forward` | 1, persistido en `/etc/sysctl.d/99-lab.conf` |
+
+## Pendiente de configuración
+
+- La víctima todavía tiene su ruta por defecto por el NAT (`10.0.2.2`). En el Ej.2 se cambia a
+  `10.10.10.1` para que el MITM sea el escenario realista.
+- `curl` no está instalado en la víctima (sí en `lab-gw`); instalarlo cuando haga falta.
+- Portapapeles de VirtualBox sin Guest Additions: se trabaja por SSH.
 
 ## Reglas del diseño
 

@@ -57,6 +57,7 @@ de qué demuestra. Eso es lo que convierte una carpeta de imágenes en una caden
 | Bloque | Estado |
 |---|---|
 | Andamiaje del repo | listo (plantillas creadas) |
+| Fase 0: infraestructura | lista (3 VMs, `intnet-lab`, gw con NAT, snapshots `pre-lab-*-ok`) |
 | Ej.1 WiFi | pendiente |
 | Ej.2 MITM/TLS | pendiente |
 | Ej.3 Web | pendiente |
