@@ -63,6 +63,31 @@
 
 ---
 
+
+## 2026-11-27 (tarde) — Acceso SSH a Parrot y preparación del AP
+
+**Hecho**
+- `sshd` habilitado en Parrot; reenvío de puerto en la red NAT de VirtualBox con
+  `VBoxManage natnetwork modify --port-forward-4 "ssh-parrot:tcp:[]:2224:[10.0.2.4]:22"`.
+  El gestor de NAT Networks no aparece en *Preferencias* de VirtualBox 7.2: está en
+  *Archivo → Herramientas → Network Manager*, y `natnetwork show` no existe (se usa `list`).
+- Clave SSH y `sudo` sin contraseña instalados también en Parrot (usuario `user`).
+- Detectado que `ssh` no interactivo en Parrot no incluye `/usr/sbin` en el `PATH`: por eso
+  `iw`, `hostapd` y `wpa_supplicant` parecían no estar instalados. Se corrige exportando el PATH.
+- Cargadas 4 radios `mac80211_hwsim` y renombradas a `ap0`, `sta0`, `mon0`, `sta1`;
+  `mon0` en modo monitor; `enp0s8` con `10.10.10.10/24` (perfil `lab-intnet`).
+- Configuración base escrita en `~/lab/` dentro de Parrot y versionada en `01-wifi/configs/`.
+- Script de arranque `01-wifi/scripts/wifi-up.sh` para repetir todo tras un reinicio:
+  las radios, los nombres y el modo monitor **no** sobreviven al reboot; el perfil de red sí.
+
+**Decisión**
+- El estado volátil del laboratorio WiFi (módulo, nombres, monitor) se encapsula en un script
+  idempotente en vez de repetir comandos a mano. El perfil `lab-intnet` persiste porque
+  NetworkManager lo guarda en disco.
+
+**Pendiente**
+- Levantar el AP, asociar el cliente y capturar el handshake (con la VM encendida).
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |
