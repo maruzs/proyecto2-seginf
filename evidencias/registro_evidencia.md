@@ -35,8 +35,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E1-09b | `ej1/E1-09b-sae-sin-hashes.png` | SAE sin material crackeable (`no hashes written`) | guardada |
 | E1-10a | `ej1/E1-10a-transicion-cliente-conectado.png` | Cliente WPA2 conectado al AP en modo transicion | guardada |
 | E1-10b | `ej1/E1-10b-transicion-crackeada.png` | Downgrade: handshake WPA2 crackeado (10.743 H/s) | guardada |
-| E1-10 | `ej1/E1-10-pmf-deauth-bloqueado.png` | Deauth sin efecto con PMF obligatorio | pendiente |
-| E1-11 | `ej1/E1-11-ap-isolate.png` | Ping entre clientes fallando con `ap_isolate=1` | pendiente |
+| E1-11 | `ej1/E1-11-ap-isolate.png` | Dos clientes en el AP endurecido y 100% packet loss entre ellos | guardada |
 | E1-12 | `ej1/E1-12-pmf-deauth-bloqueado.png` | Deauth sin efecto con PMF obligatorio | guardada |
 | E1-13 | `ej1/E1-13-passphrase-fuerte.png` | Diccionario agotado (`Exhausted`) con clave fuerte | guardada |
 
