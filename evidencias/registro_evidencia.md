@@ -27,10 +27,10 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E1-01 | `ej1/E1-01-radios-hwsim.png` | Cuatro radios virtuales con nombres y MAC unicas | guardada |
 | E1-02 | `ej1/E1-02-hostapd-ap-enabled.png` | AP levantado (`AP-ENABLED`) con SSID `lab-wifi` | pendiente |
 | E1-03 | `ej1/E1-03-cliente-asociado.png` | Cliente asociado a `lab-wifi` | guardada |
-| E1-04 | `ej1/E1-04-handshake-capturado.png` | `airodump-ng` mostrando `WPA handshake` | pendiente |
-| E1-05 | `ej1/E1-05-handshake-verificado.png` | `aircrack-ng` confirmando 1 handshake | pendiente |
+| E1-04 | `ej1/E1-04-handshake-capturado.png` | `airodump-ng` mostrando `WPA handshake` | guardada |
+| E1-05 | `ej1/E1-05-handshake-verificado.png` | `aircrack-ng` confirmando 1 handshake | guardada |
 | E1-06 | `ej1/E1-06-aircrack-key-found.png` | Clave crackeada con aircrack, 12.573 k/s | guardada |
-| E1-07 | `ej1/E1-07-tabla-tiempos.png` | Tiempo y tasa según complejidad | pendiente |
+| E1-07 | `ej1/E1-07-hashcat-tasas.png` | `Status: Cracked` y 10.572 H/s | guardada |
 | E1-08 | `ej1/E1-08-wep-ivs.png` | Captura WEP con IVs y crackeo | pendiente |
 | E1-09b | `ej1/E1-09b-sae-sin-hashes.png` | SAE sin material crackeable (`no hashes written`) | guardada |
 | E1-10a | `ej1/E1-10a-transicion-cliente-conectado.png` | Cliente WPA2 conectado al AP en modo transicion | guardada |
