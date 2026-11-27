@@ -36,6 +36,12 @@ sudo nmcli con up lab-intnet 2>/dev/null || \
     sudo nmcli con add type ethernet ifname enp0s8 con-name lab-intnet \
         ipv4.method manual ipv4.addresses 10.10.10.10/24 \
         ipv4.never-default yes connection.autoconnect yes
+    sudo nmcli con up lab-intnet
+
+# Reafirmar monitor: NetworkManager u otro proceso puede haberlo bajado
+sudo ip link set mon0 down 2>/dev/null || true
+sudo iw dev mon0 set type monitor
+sudo ip link set mon0 up
 
 echo
 echo "Estado:"
