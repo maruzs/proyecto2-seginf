@@ -115,6 +115,34 @@
 - WEP, WPA3-SAE con modo transicion, y las contramedidas con re-ataque.
 - Capturas E1-01 a E1-12.
 
+
+## 2026-11-27 (noche) — Ejercicio 1 cerrado
+
+**Resultados medidos**
+
+| Prueba | Resultado |
+|---|---|
+| Handshake WPA2 capturado | 1 handshake, 1038 paquetes |
+| Diccionario WPA2 (200k candidatas) | `lab12345` recuperada en 7 s |
+| Tasa aircrack / hashcat | 12.573 k/s · 12.482-15.489 H/s |
+| WPA3-SAE intento offline | `no hashes written` (no hay material crackeable) |
+| Modo transicion (downgrade) | Handshake WPA2 capturado y crackeado, 10.743 H/s |
+| PMF obligatorio + deauth | Cliente permanece conectado |
+| `ap_isolate=1` | 100% packet loss entre clientes del mismo AP |
+| Passphrase fuerte (13 caracteres) | `Status: Exhausted` con la misma lista |
+
+**Decisiones y hallazgos**
+- El deauth en modo transicion no funciono porque el cliente negocio PMF y descarto las tramas
+  sin proteccion: se fuerza la reasociacion reiniciando `wpa_supplicant`. Es evidencia de que PMF sirve.
+- WEP: el AP levanta (`AP-ENABLED`) pero la reinyeccion con radios virtuales no genera diversidad de
+  IVs (60 de 5.000). Se documenta como limitacion del entorno; la debilidad se explica tecnicamente.
+- `/tmp` en Parrot es tmpfs de 2,9 GB y se lleno con las capturas: los archivos de trabajo pasan a
+  `~/lab`.
+- El monitor debe estar en el mismo canal que el AP antes de usar `aireplay-ng`; si no, espera un
+  beacon que nunca llega y se cuelga.
+
+**Evidencia**: E1-01 a E1-13 en `evidencias/ej1/`.
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |
