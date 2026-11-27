@@ -1,0 +1,72 @@
+# Bitácora general del proyecto
+
+> Registro cronológico de lo hecho, las decisiones y su justificación.
+> La evidencia vive en `evidencias/` y se indexa en `evidencias/registro_evidencia.md`.
+> Las bitácoras por ejercicio (`bitacora/01-wifi.md`…) tienen el detalle técnico.
+
+---
+
+## 2026-11-25 — Diseño y montaje
+
+**Hecho**
+- Análisis del enunciado y plan por ejercicios (`plan-8h.md`).
+- Repositorio creado con estructura, `scope.md`, `RED.md`, plantillas de bitácora y de informe.
+- VirtualBox: Parrot ajustado a 6 GB / 4 CPU, Adaptador 2 en red interna `intnet-lab` con modo promiscuo «Permitir todo».
+- Snapshot `pre-lab` de Parrot.
+- VM `lab-victim` (Debian 13 con GNOME) instalada; clonada como `lab-gw` con MAC regenerada.
+- Red: víctima `10.10.10.20`, gateway `10.10.10.1`, NAT de VirtualBox por `enp0s3`.
+- Gateway: `ip_forward=1`, MASQUERADE y reglas FORWARD persistidas con `netfilter-persistent`.
+- Apache + PHP 8.4 sirviendo DVWA; nginx deshabilitado.
+
+**Decisiones**
+| Decisión | Motivo |
+|---|---|
+| WiFi con `mac80211_hwsim` (radios virtuales) en vez de hardware | El enunciado permite "su propio SO" con hostapd; es reproducible, no depende de que el adaptador inyecte y evita interferencias. Se declara en el informe. |
+| Red interna `intnet-lab` y no «Adaptador puente» | Aislamiento total: ningún paquete puede alcanzar la red doméstica, que está fuera de alcance. |
+| `intnet` renombrada a `intnet-lab` | La VM `DC-1` ya usaba `intnet`; se evita que se cuele en el laboratorio. |
+| Usuario `vboxuser` en ambas Debian | Es el usuario de la imagen; se documenta y se ajustan todos los comandos. |
+| Apache + `mod_php` para DVWA, nginx deshabilitado | DVWA está diseñado para Apache; nginx competía por el puerto 80. |
+| La víctima conserva su ruta por defecto por el NAT | Permite instalar paquetes durante la preparación. Se cambiará a `10.10.10.1` en el Ej.2. |
+| Trabajo por SSH y VMs headless | Evita depender del portapapeles de VirtualBox (Guest Additions no instaladas) y acelera el trabajo. |
+| Claves SSH + `sudo` sin contraseña en las VMs | Fricción cero en un entorno de laboratorio desechable. Reversible borrando `/etc/sudoers.d/90-lab`. |
+
+**Incidencias y causa**
+- `apt` fallaba con "Temporary failure resolving": no era DNS, era un perfil `nat-lab` duplicado en NetworkManager sin gateway; `nmcli con up nat-lab` activaba el incompleto. Se resolvió borrando el perfil por UUID.
+- Apache no arrancaba: nginx ya ocupaba el puerto 80.
+- `netfilter-persistent save` guardó una tabla vacía porque las reglas `iptables` se ejecutaron antes de tener el paquete instalado.
+
+---
+
+## 2026-11-26 — Infraestructura cerrada
+
+**Hecho**
+- Snapshots buenos: `pre-lab-gw-ok` y `pre-lab-victim-ok`.
+- Verificación de extremo a extremo: víctima → gateway por ICMP, DVWA respondiendo 301.
+- Documentado el estado real en `RED.md` (interfaces, accesos, servicios).
+
+**Decisión**: el acceso desde Arch se hace por reenvío de puertos NAT (2222 víctima, 2223 gateway) y no por carpeta compartida, porque las Guest Additions no están instaladas.
+
+---
+
+## 2026-11-27 — Ej.1: preparación
+
+**Hecho**
+- `ssh-copy-id` instaló la clave y se habilitó `sudo` sin contraseña en ambas VMs.
+- Se detectó que `ssh-copy-id` instaló `id_github_personal` en vez de `id_ed25519`; se reinstaló la correcta y se fijó en `~/.ssh/config`.
+- Radios virtuales cargadas: `modprobe mac80211_hwsim radios=4` → `phy#0..#3` (`wlan0`…`wlan3`), todas `managed`.
+- Configuración base del AP y del cliente escrita en `01-wifi/configs/` y copiada a la víctima para transferirla a Parrot.
+
+**Pendiente inmediato**
+- Renombrar radios (`ap0`, `sta0`, `mon0`, `sta1`) y poner `mon0` en modo monitor.
+- Levantar el AP en WPA2, asociar el cliente y capturar el 4-way handshake.
+- Diccionario con medición de H/s; WEP; WPA3-SAE y modo transición; hardening.
+
+---
+
+## Registro de decisiones abiertas
+
+| Tema | Estado | Nota |
+|---|---|---|
+| ¿Captura real con el TL-WN821N? | Opcional | Solo si inyecta; el laboratorio virtual ya cubre el ejercicio |
+| Nº final de vulnerabilidades del Ej.3 | 5 obligatorias | 2 de reserva (fuerza bruta, misconfiguration) |
+| Servicio TLS del Ej.2 | Apache con certificado autofirmado | Se añade HSTS y se documenta el límite del primer acceso |

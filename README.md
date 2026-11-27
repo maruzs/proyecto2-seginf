@@ -3,6 +3,15 @@
 Repositorio de trabajo del proyecto: auditoría y hardening de red inalámbrica, MITM/TLS y
 seguridad en el desarrollo web.
 
+## Documentación viva
+
+| Archivo | Para qué |
+|---|---|
+| [docs/BITACORA.md](docs/BITACORA.md) | Qué se hizo, cuándo y por qué (decisiones) |
+| [docs/COMANDOS.md](docs/COMANDOS.md) | Referencia de cada comando y sus flags |
+| [docs/CONCEPTOS.md](docs/CONCEPTOS.md) | Conceptos para la defensa, con flujos |
+| [evidencias/registro_evidencia.md](evidencias/registro_evidencia.md) | Índice de evidencia con IDs y hashes |
+
 ## Cómo está organizado
 
 ```
