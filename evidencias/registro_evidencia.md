@@ -29,7 +29,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E1-03 | `ej1/E1-03-cliente-asociado.png` | Cliente asociado (`iw dev sta0 link`) | pendiente |
 | E1-04 | `ej1/E1-04-handshake-capturado.png` | `airodump-ng` mostrando `WPA handshake` | pendiente |
 | E1-05 | `ej1/E1-05-handshake-verificado.png` | `aircrack-ng` confirmando 1 handshake | pendiente |
-| E1-06 | `ej1/E1-06-hashcat-clave-recuperada.png` | Clave crackeada y tasa H/s | pendiente |
+| E1-06 | `ej1/E1-06-aircrack-key-found.png` | Clave crackeada con aircrack, 12.573 k/s | guardada |
 | E1-07 | `ej1/E1-07-tabla-tiempos.png` | Tiempo y tasa según complejidad | pendiente |
 | E1-08 | `ej1/E1-08-wep-ivs.png` | Captura WEP con IVs y crackeo | pendiente |
 | E1-09 | `ej1/E1-09-wpa3-sae.png` | AP en WPA3-SAE, intento de diccionario fallido | pendiente |
