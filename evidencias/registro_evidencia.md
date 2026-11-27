@@ -70,6 +70,12 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E4-01 | `ej4/E4-01-portada.png` | Portada del informe | pendiente |
 | E4-02 | `ej4/E4-02-tabla-hallazgos.png` | Tabla con CVSS y ATT&CK | pendiente |
 
+## Archivos tecnicos (no imagen)
+
+| ID | Archivo | Que demuestra |
+|---|---|---|
+| E1-CAP1 | `01-wifi/capturas/wpa2-handshake.pcap` | Handshake de 4 vias completo del AP `lab-wifi` |
+
 ## Registro de hashes
 
 | ID | SHA-256 |

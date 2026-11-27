@@ -88,6 +88,33 @@
 **Pendiente**
 - Levantar el AP, asociar el cliente y capturar el handshake (con la VM encendida).
 
+
+## 2026-11-27 (tarde-noche) — Handshake WPA2 capturado
+
+**Hecho**
+- Corregido el `hostapd.conf`: los comentarios al final de la linea rompen el parser
+  (`driver='nl80211 # ...'`). Van en lineas propias.
+- Handshake de 4 vias capturado con `airodump-ng` + deauth controlado con `aireplay-ng`.
+  Evidencia: `01-wifi/capturas/wpa2-handshake.pcap` (1036 paquetes, `WPA (1 handshake)`).
+- Script `01-wifi/scripts/ap-up.sh` para levantar AP + cliente de forma reproducible.
+
+**Incidencias y causa**
+- `aireplay-ng: Invalid AP MAC address`: las variables `$BSSID`/`$STA` se habian definido en
+  otra terminal; cada shell tiene su propio entorno. Se usan direcciones literales.
+- `airodump-ng` no sobrescribe: si `wpa2-01.cap` existe escribe `wpa2-02.cap`. Se reviso el
+  archivo viejo con 2 paquetes. Moraleja: prefijo nuevo o `rm` antes de capturar.
+- `wpa_supplicant` no autenticaba (`Operation already in progress`): habia dos instancias
+  (la del sistema por D-Bus y la manual) y ademas el P2P-device de `mac80211_hwsim` fallaba.
+  Solucion: detener `wpa_supplicant.service`, `p2p_disabled=1` en el config y reiniciar el AP
+  para borrar el estado de asociacion viejo.
+- Los radios y nombres de interfaz no sobreviven al reinicio de la VM: se restauran con
+  `wifi-up.sh`.
+
+**Pendiente**
+- Diccionario con medicion de H/s y tabla de tiempos por complejidad.
+- WEP, WPA3-SAE con modo transicion, y las contramedidas con re-ataque.
+- Capturas E1-01 a E1-12.
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |
