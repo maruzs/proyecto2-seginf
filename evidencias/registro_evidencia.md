@@ -32,7 +32,9 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E1-06 | `ej1/E1-06-aircrack-key-found.png` | Clave crackeada con aircrack, 12.573 k/s | guardada |
 | E1-07 | `ej1/E1-07-tabla-tiempos.png` | Tiempo y tasa según complejidad | pendiente |
 | E1-08 | `ej1/E1-08-wep-ivs.png` | Captura WEP con IVs y crackeo | pendiente |
-| E1-09 | `ej1/E1-09-wpa3-sae.png` | AP en WPA3-SAE, intento de diccionario fallido | pendiente |
+| E1-09b | `ej1/E1-09b-sae-sin-hashes.png` | SAE sin material crackeable (`no hashes written`) | guardada |
+| E1-10a | `ej1/E1-10a-transicion-cliente-conectado.png` | Cliente WPA2 conectado al AP en modo transicion | guardada |
+| E1-10b | `ej1/E1-10b-transicion-crackeada.png` | Downgrade: handshake WPA2 crackeado (10.743 H/s) | guardada |
 | E1-10 | `ej1/E1-10-pmf-deauth-bloqueado.png` | Deauth sin efecto con PMF obligatorio | pendiente |
 | E1-11 | `ej1/E1-11-ap-isolate.png` | Ping entre clientes fallando con `ap_isolate=1` | pendiente |
 | E1-12 | `ej1/E1-12-mac-filter-bypass.png` | Filtrado MAC superado con `macchanger` | pendiente |
