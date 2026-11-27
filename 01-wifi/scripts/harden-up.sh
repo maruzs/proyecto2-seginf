@@ -13,6 +13,9 @@ sudo ip link set sta1 down 2>/dev/null || true
 sleep 1
 
 sudo hostapd -B -f /tmp/hostapd-hard.log /home/user/lab/hostapd-hardened.conf
+sleep 1
+# el monitor debe estar en el mismo canal que el AP
+sudo iw dev mon0 set channel 1 2>/dev/null || true
 sleep 2
 
 sudo ip link set sta0 up
