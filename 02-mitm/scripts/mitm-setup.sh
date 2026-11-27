@@ -5,7 +5,7 @@ export PATH="$PATH:/usr/sbin:/sbin"
 
 # 1. sitio
 sudo mkdir -p /var/www/lab /etc/ssl/lab
-sudo cp /home/user/lab/site/*.php /var/www/lab/ 2>/dev/null || true
+sudo cp ${HOME}/lab/site/*.php /var/www/lab/ 2>/dev/null || true
 sudo chown -R www-data:www-data /var/www/lab
 
 # 2. certificado propio (autofirmado) con SAN
@@ -17,13 +17,13 @@ sudo chmod 600 /etc/ssl/lab/intranet.key
 
 # 3. módulos y sitio
 sudo a2enmod ssl headers >/dev/null 2>&1 || true
-sudo cp /home/user/lab/apache-lab.conf /etc/apache2/sites-available/lab.conf
+sudo cp ${HOME}/lab/apache-lab.conf /etc/apache2/sites-available/lab.conf
 sudo a2dissite 000-default >/dev/null 2>&1 || true
 sudo a2ensite lab >/dev/null 2>&1
 sudo apache2ctl configtest && sudo systemctl restart apache2
 
 # 4. DNS
-sudo cp /home/user/lab/dnsmasq-lab.conf /etc/dnsmasq.d/lab.conf
+sudo cp ${HOME}/lab/dnsmasq-lab.conf /etc/dnsmasq.d/lab.conf
 sudo systemctl restart dnsmasq 2>/dev/null || sudo systemctl start dnsmasq
 sleep 1
 
