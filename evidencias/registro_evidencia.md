@@ -45,7 +45,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 |---|---|---|---|
 | E2-01 | `ej2/E2-01-arp-envenenado.png` | Tabla ARP de la víctima apuntando al atacante | guardada |
 | E2-02 | `ej2/E2-02-arpspoof-activo.png` | `arpspoof` enviando ARP falsos en ambos sentidos | guardada |
-| E2-03 | `ej2/E2-03-http-credenciales.png` | Credenciales en claro en Wireshark | pendiente |
+| E2-03 | `ej2/E2-03-http-credenciales.png` | Credenciales en claro (`username=...&password=...`) | guardada |
 | E2-04 | `ej2/E2-04-https-ilegible.png` | TLS: solo handshake y Application Data, sin contenido | guardada |
 | E2-05 | `ej2/E2-05-certificado-rechazado.png` | `verify error: self-signed certificate` | guardada |
 | E2-06 | `ej2/E2-06-hsts-header.png` | Header HSTS con `max-age=300` | guardada |
@@ -73,6 +73,11 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E4-02 | `ej4/E4-02-tabla-hallazgos.png` | Tabla con CVSS y ATT&CK | pendiente |
 
 ## Archivos tecnicos (no imagen)
+
+| ID | Archivo | Que demuestra |
+|---|---|---|
+| E2-CAP1 | `02-mitm/capturas/http-credenciales.pcap` | POST HTTP con credenciales en claro |
+| E2-CAP2 | `02-mitm/capturas/tls-ilegible.pcap` | Mismo trafico por TLS 1.3, sin contenido legible |
 
 | ID | Archivo | Que demuestra |
 |---|---|---|
