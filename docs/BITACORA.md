@@ -143,6 +143,36 @@
 
 **Evidencia**: E1-01 a E1-13 en `evidencias/ej1/`.
 
+
+## 2026-11-27 (noche) — Ejercicio 2 cerrado y DVWA listo
+
+**Escenario montado en `lab-gw`**
+- Sitio `intranet.lab` con formulario de login en HTTP (80) y HTTPS (443) con certificado
+  autofirmado y `Strict-Transport-Security: max-age=300`.
+- `dnsmasq` resuelve `intranet.lab` a `10.10.10.1`.
+- La víctima se cambió para rutear por `10.10.10.1` (antes salía por su NAT): es requisito para
+  que el atacante pueda ponerse en medio.
+- DVWA desplegado en `http://10.10.10.1/dvwa`, base de datos creada (4 tablas), login
+  `admin/password` funcionando y nivel de seguridad `low` por configuración.
+
+**Ataque ejecutado**
+- `bettercap` no logró el spoof: no detectaba el gateway porque Parrot no tiene ruta por defecto
+  por `enp0s8`. Se cambió a `arpspoof -i enp0s8 -t 10.10.10.20 -r 10.10.10.1`.
+- Envenenamiento verificado: la víctima resolvía `10.10.10.1` a la MAC del atacante
+  (`08:00:27:be:65:ba`). Al cortar `arpspoof`, la tabla ARP se restauró sola.
+- Capturado con `tcpdump` a `.pcap` y extraído con `tshark`: POST con
+  `username=vboxuser&password=ClaveDePrueba123` en claro.
+- Mismo POST por HTTPS: solo tipos TLS 20/22/23, sin contenido legible.
+- `openssl s_client -verify_return_error`: `verify error:num=18:self-signed certificate`.
+- Handshake observado: TLS 1.3, `TLS_AES_256_GCM_SHA384`, firma `rsa_pss_rsae_sha256`.
+
+**Hallazgo relevante**: el cuerpo del POST se mostraba en hexadecimal porque `tshark` no lo
+considera texto imprimible; se decodifica con `xxd -r -p`.
+
+**Pendiente del Ej.2**: SSL stripping (E2-07), opcional.
+
+**Evidencia**: E2-01 a E2-06 y E2-08 en `evidencias/ej2/`; pcaps en `02-mitm/capturas/`.
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |
