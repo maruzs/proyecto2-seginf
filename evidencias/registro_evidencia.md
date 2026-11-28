@@ -43,14 +43,14 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 
 | ID | Archivo | Qué demuestra | Estado |
 |---|---|---|---|
-| E2-01 | `ej2/E2-01-arp-envenenado.png` | Tabla ARP de la víctima apuntando al atacante | pendiente |
-| E2-02 | `ej2/E2-02-bettercap-activo.png` | ARP spoofing en ejecución | pendiente |
+| E2-01 | `ej2/E2-01-arp-envenenado.png` | Tabla ARP de la víctima apuntando al atacante | guardada |
+| E2-02 | `ej2/E2-02-arpspoof-activo.png` | `arpspoof` enviando ARP falsos en ambos sentidos | guardada |
 | E2-03 | `ej2/E2-03-http-credenciales.png` | Credenciales en claro en Wireshark | pendiente |
 | E2-04 | `ej2/E2-04-https-ilegible.png` | Mismo tráfico por HTTPS, sin poder leer | pendiente |
 | E2-05 | `ej2/E2-05-certificado-rechazado.png` | Alerta de certificado en el navegador | pendiente |
 | E2-06 | `ej2/E2-06-hsts-header.png` | `Strict-Transport-Security` en la respuesta | pendiente |
 | E2-07 | `ej2/E2-07-sslstrip-fallido.png` | Intento de downgrade bloqueado por HSTS | pendiente |
-| E2-08 | `ej2/E2-08-tls-handshake-openssl.png` | Suite, curva y firma del handshake TLS 1.3 | pendiente |
+| E2-08 | `ej2/E2-08-tls-handshake-openssl.png` | TLS 1.3 con AES-256-GCM y firma RSA-PSS | guardada |
 
 ### Ejercicio 3 — SSDLC/DVWA
 
