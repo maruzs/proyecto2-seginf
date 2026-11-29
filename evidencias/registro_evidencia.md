@@ -25,7 +25,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | ID | Archivo | Qué demuestra | Estado |
 |---|---|---|---|
 | E1-01 | `ej1/E1-01-radios-hwsim.png` | Cuatro radios virtuales con nombres y MAC unicas | guardada |
-| E1-02 | `ej1/E1-02-hostapd-ap-enabled.png` | AP levantado (`AP-ENABLED`) con SSID `lab-wifi` | pendiente |
+| E1-02 | `ej1/E1-02-hostapd-ap-enabled.png` | AP levantado (`AP-ENABLED`) con SSID `lab-wifi` | guardada |
 | E1-03 | `ej1/E1-03-cliente-asociado.png` | Cliente asociado a `lab-wifi` | guardada |
 | E1-04 | `ej1/E1-04-handshake-capturado.png` | `airodump-ng` mostrando `WPA handshake` | guardada |
 | E1-05 | `ej1/E1-05-handshake-verificado.png` | `aircrack-ng` confirmando 1 handshake | guardada |
