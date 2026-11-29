@@ -63,7 +63,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E3-05 | `ej3/E3-05-command-injection-poc.png` | Command injection | en E3-01 |
 | E3-06 | `ej3/E3-06-idor-poc.png` | IDOR | en E3-01 |
 | E3-07 | `ej3/E3-07-md5-hashes.png` | Contraseñas en MD5 en la base | pendiente |
-| E3-08 | `ej3/E3-08-verificacion-post-fix.png` | Re-test de todos los ataques | pendiente |
+| E3-08 | `ej3/E3-08-verificacion-post-fix.png` | Re-test: 0 hashes, 0 scripts, IP rechazada, access denied | guardada |
 
 ### Ejercicio 4 — Informe
 
