@@ -56,12 +56,12 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 
 | ID | Archivo | Qué demuestra | Estado |
 |---|---|---|---|
-| E3-01 | `ej3/E3-01-sqli-poc.png` | SQLi explotada | pendiente |
+| E3-01 | `ej3/E3-01-poc-5-vulnerabilidades.png` | Los 5 PoC: SQLi con hashes, XSS-R, XSS-S, command injection y IDOR | guardada |
 | E3-02 | `ej3/E3-02-sqli-fix.png` | Mismo ataque tras el parche | pendiente |
-| E3-03 | `ej3/E3-03-xss-reflejado-poc.png` | XSS reflejado | pendiente |
-| E3-04 | `ej3/E3-04-xss-almacenado-poc.png` | XSS almacenado | pendiente |
-| E3-05 | `ej3/E3-05-command-injection-poc.png` | Command injection | pendiente |
-| E3-06 | `ej3/E3-06-idor-poc.png` | IDOR | pendiente |
+| E3-03 | `ej3/E3-03-xss-reflejado-poc.png` | XSS reflejado | en E3-01 |
+| E3-04 | `ej3/E3-04-xss-almacenado-poc.png` | XSS almacenado | en E3-01 |
+| E3-05 | `ej3/E3-05-command-injection-poc.png` | Command injection | en E3-01 |
+| E3-06 | `ej3/E3-06-idor-poc.png` | IDOR | en E3-01 |
 | E3-07 | `ej3/E3-07-md5-hashes.png` | Contraseñas en MD5 en la base | pendiente |
 | E3-08 | `ej3/E3-08-verificacion-post-fix.png` | Re-test de todos los ataques | pendiente |
 
