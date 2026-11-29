@@ -7,7 +7,9 @@ dvwaDatabaseConnect();
 /*
 On high and impossible, only the admin is allowed to retrieve the data.
 */
-if ((dvwaSecurityLevelGet() == "high" || dvwaSecurityLevelGet() == "impossible") && dvwaCurrentUser() != "admin") {
+// El control de autorizacion no depende del nivel de seguridad: solo el admin
+// puede listar los datos de todos los usuarios.
+if (dvwaCurrentUser() != "admin") {
 	print json_encode (array ("result" => "fail", "error" => "Access denied"));
 	exit;
 }
