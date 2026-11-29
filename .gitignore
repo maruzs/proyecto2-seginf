@@ -1,9 +1,10 @@
-*.pcap
+# Capturas grandes o de trabajo: se versionan solo las del laboratorio
 *.cap
 *.kismet
 *.netxml
 *.log
 *.potfile
-!MANIFEST.md
 *hash*.txt
 wordlists/
+!01-wifi/capturas/*.pcap
+!02-mitm/capturas/*.pcap
