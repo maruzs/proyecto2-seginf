@@ -162,7 +162,7 @@ para('La comparación entre protocolos aportó el matiz más útil: WPA3-SAE res
 
 # ---------------- Anexos ----------------
 h('8. Anexos')
-para('Repositorio: github.com/maruzs/proyecto2-seginf — 29 commits; el estado vulnerable está etiquetado en el commit e531814 y cada corrección tiene su propio commit.')
+para('Repositorio: github.com/maruzs/proyecto2-seginf — 32 commits; el estado vulnerable está etiquetado en el commit e531814 y cada corrección tiene su propio commit.')
 para('Evidencia: evidencias/ej1 (13 capturas), evidencias/ej2 (7 capturas y 2 archivos pcap), evidencias/ej3 (PoC y verificación). Índice completo en evidencias/registro_evidencia.md.')
 para('Bitácora de decisiones e incidencias: docs/BITACORA.md. Referencia de comandos y conceptos: docs/COMANDOS.md y docs/CONCEPTOS.md.')
 
