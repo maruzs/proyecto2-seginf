@@ -38,6 +38,7 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E1-11 | `ej1/E1-11-ap-isolate.png` | Dos clientes en el AP endurecido y 100% packet loss entre ellos | guardada |
 | E1-12 | `ej1/E1-12-pmf-deauth-bloqueado.png` | Deauth sin efecto con PMF obligatorio | guardada |
 | E1-13 | `ej1/E1-13-passphrase-fuerte.png` | Diccionario agotado (`Exhausted`) con clave fuerte | guardada |
+| E1-14 | `ej1/E1-14-tabla-tiempos.txt` | Tiempo proyectado por espacio de claves (salida del script 04) | guardada |
 
 ### Ejercicio 2 — MITM y TLS
 
@@ -71,6 +72,12 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 |---|---|---|---|
 | E4-01 | `ej4/E4-01-portada.png` | Portada del informe | pendiente |
 | E4-02 | `ej4/E4-02-tabla-hallazgos.png` | Tabla con CVSS y ATT&CK | pendiente |
+
+## Logs
+
+| Archivo | Contenido |
+|---|---|
+| `01-wifi/logs/hostapd-wpa2.log` | AP-ENABLED, AP-STA-CONNECTED y EAPOL-4WAY-HS-COMPLETED del AP de laboratorio |
 
 ## Archivos tecnicos (no imagen)
 

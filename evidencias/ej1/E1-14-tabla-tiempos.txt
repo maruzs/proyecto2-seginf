@@ -1,0 +1,25 @@
+200001 /home/user/lab/wl.txt
+[23C00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[23C00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[23C00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 [19;7HEAPOL HMAC     : 37 FB E9 21 F2 6B EE 25 B1 4D 64 0B C2 D0 A9 D3 
+[8;28H[2KKEY FOUND! [ lab12345 ]
+[11B[8;28H[2KKEY FOUND! [ lab12345 ]
+[11B[22;0H
+real	0m15.359s
+user	0m59.292s
+sys	0m0.216s
+EAPOL pairs written to 22000 hash file...: 1 (RC checked)
+* Hash-Mode 22000 (WPA-PBKDF2-PMKID+EAPOL) [Iterations: 4095]
+Speed.#1.........:    12932 H/s (38.26ms) @ Accel:512 Loops:1024 Thr:1 Vec:8
+Status...........: Cracked
+Speed.#1.........:    12951 H/s (8.25ms) @ Accel:512 Loops:256 Thr:1 Vec:8
+Recovered........: 1/1 (100.00%) Digests (total), 1/1 (100.00%) Digests (new)
+
+patron                     espacio de claves     tiempo a 12.482 H/s
+6 minusculas  ?l^6               308,915,776                   6.9 h
+8 minusculas  ?l^8           208,827,064,576                194 dias
+6 mixto       ?a^6           735,091,890,625                  2 anos
+8 mixto       ?a^8     6,634,204,312,890,625             16,854 anos
+10 mixto      ?a^10   59,873,693,923,837,890,625        152,105,622 anos
+
+Referencia real: lab12345 estaba en la lista de 200.000 y se recupero en 7 s.
