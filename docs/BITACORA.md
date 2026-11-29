@@ -199,6 +199,26 @@ considera texto imprimible; se decodifica con `xxd -r -p`.
 - Se descartó el video por indicación del estudiante.
 - Se declara WEP como limitación del entorno y H-09 (MD5) como pendiente de migración.
 
+
+## 2026-11-29 (noche) — DNS spoofing y cierre de huecos
+
+**Hecho**
+- `arpspoof` (ambos sentidos) + `dnsspoof -f hosts` + servidor falso en el atacante.
+- La víctima resolvió `intranet.lab` a `10.10.10.10` y recibió el sitio falso manteniendo el
+  dominio en la barra de direcciones. Al cortar los procesos, volvió a `10.10.10.1`.
+- Versionados el log del AP (`01-wifi/logs/hostapd-wpa2.log`) y la tabla de tiempos
+  (`evidencias/ej1/E1-14-tabla-tiempos.txt`).
+- Recuperada la captura E1-02 (AP-ENABLED) que faltaba en el registro.
+
+**Medicion de tiempos (salida real del script 04)**
+| Patron | Espacio de claves | Tiempo a ~12.5k H/s |
+|---|---|---|
+| 6 minusculas | 3,09x10^8 | 6,9 h |
+| 8 minusculas | 2,09x10^11 | 194 dias |
+| 6 mixto | 7,35x10^11 | 2 anos |
+| 8 mixto | 6,63x10^15 | 16.854 anos |
+| 10 mixto | 5,99x10^19 | 152 millones de anos |
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |

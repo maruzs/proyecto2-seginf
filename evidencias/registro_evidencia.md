@@ -52,6 +52,8 @@ sha256sum evidencias/ej1/E1-04-handshake-capturado.png
 | E2-06 | `ej2/E2-06-hsts-header.png` | Header HSTS con `max-age=300` | guardada |
 | E2-07 | `ej2/E2-07-sslstrip-fallido.png` | Intento de downgrade bloqueado por HSTS | pendiente |
 | E2-08 | `ej2/E2-08-tls-handshake-openssl.png` | TLS 1.3 con AES-256-GCM y firma RSA-PSS | guardada |
+| E2-09a | `ej2/E2-09a-dnsspoof-activo.png` | ARP + dnsspoof + servidor falso y consultas de la víctima | guardada |
+| E2-09b | `ej2/E2-09b-dns-victima-sitio-falso.png` | La víctima resuelve intranet.lab a la IP del atacante y recibe el sitio falso | guardada |
 
 ### Ejercicio 3 — SSDLC/DVWA
 
