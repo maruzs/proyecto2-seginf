@@ -173,6 +173,32 @@ considera texto imprimible; se decodifica con `xxd -r -p`.
 
 **Evidencia**: E2-01 a E2-06 y E2-08 en `evidencias/ej2/`; pcaps en `02-mitm/capturas/`.
 
+
+## 2026-11-29 — Ejercicio 3 y cierre del informe
+
+**Explotación (estado vulnerable, commit e531814)**
+- SQLi con `UNION SELECT user,password FROM users`: expuso usuarios y hashes MD5.
+- XSS reflejado: `<script>alert(document.cookie)</script>` devuelto sin escapar.
+- XSS almacenado: script persistido en el libro de visitas.
+- Command injection: `127.0.0.1;id` ejecutó `id` como `www-data`.
+- IDOR: el usuario `gordonb` (sin rol admin) obtuvo los datos de los cinco usuarios.
+
+**Remediación (un commit por vulnerabilidad)**
+- SQLi: consulta preparada con `mysqli_prepare` y `bind_param`.
+- XSS reflejado: `htmlspecialchars(ENT_QUOTES, UTF-8)` en la salida.
+- XSS almacenado: escape de salida en `dvwaGuestbook()`.
+- Command injection: `filter_var(FILTER_VALIDATE_IP)` + `escapeshellarg`.
+- IDOR: comprobación de rol admin independiente del nivel de seguridad.
+
+**Verificación posterior**: 0 hashes expuestos, 0 scripts ejecutables, IP rechazada y
+`Access denied`. Evidencia E3-01 (antes) y E3-08 (después).
+
+**Informe**: 3 páginas, generado con `04-informe/build_informe.py` a DOCX y PDF.
+
+**Decisiones**
+- Se descartó el video por indicación del estudiante.
+- Se declara WEP como limitación del entorno y H-09 (MD5) como pendiente de migración.
+
 ## Registro de decisiones abiertas
 
 | Tema | Estado | Nota |

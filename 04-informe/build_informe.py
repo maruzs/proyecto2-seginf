@@ -56,9 +56,22 @@ def table(headers, rows, widths=None):
             p = cells[i].paragraphs[0]
             r = p.add_run(str(val)); r.font.size = Pt(8.5)
     if widths:
+        t.autofit = False
+        tblPr = t._tbl.tblPr
+        layout = OxmlElement('w:tblLayout')
+        layout.set(qn('w:type'), 'fixed')
+        tblPr.append(layout)
+        grid = t._tbl.tblGrid
+        for i, gc in enumerate(grid.findall(qn('w:gridCol'))):
+            if i < len(widths):
+                gc.set(qn('w:w'), str(int(widths[i] * 567)))
         for row in t.rows:
             for i, w in enumerate(widths):
                 row.cells[i].width = Cm(w)
+                tcW = row.cells[i]._tc.get_or_add_tcPr().find(qn('w:tcW'))
+                if tcW is None:
+                    tcW = OxmlElement('w:tcW'); row.cells[i]._tc.get_or_add_tcPr().append(tcW)
+                tcW.set(qn('w:type'), 'dxa'); tcW.set(qn('w:w'), str(int(w * 567)))
     return t
 
 # ---------------- Portada ----------------
@@ -97,7 +110,7 @@ table(['ID','Hallazgo','OWASP','CWE','CVSS 3.1','Sev.','Estado'],
  ['H-07','Inyección de comandos en ping','A03','CWE-78','8.8','Crítica','Corregido'],
  ['H-08','Falta de control de autorización (IDOR)','A01','CWE-639','6.5','Media','Corregido'],
  ['H-09','Contraseñas almacenadas con MD5 sin salt','A02','CWE-916','5.9','Media','Pendiente']],
- widths=[1.2,6.0,1.3,1.5,1.6,1.3,1.8])
+ widths=[1.2,5.3,1.6,1.9,1.5,1.3,1.9])
 
 para('')
 para('H-01 · Clave WPA2-PSK débil', bold=True)
