@@ -12,7 +12,7 @@ export PATH="$PATH:/usr/sbin:/sbin"
 # corre en la victima. -s0 captura el paquete completo (si no, se corta el body).
 sudo timeout 25 tcpdump -i enp0s8 -s0 -w /home/user/lab/mitm-http.pcap "tcp port 80" >/dev/null 2>&1 &
 sleep 2
-echo "Capturando 25 s. Ejecuta ahora 03-generar-trafico.sh en la victima."
+echo "Capturando 25 s. Lanzar 03-generar-trafico.sh en la victima."
 sleep 26
 
 echo "=== cuerpo del POST en crudo: tshark lo entrega en HEXADECIMAL ==="

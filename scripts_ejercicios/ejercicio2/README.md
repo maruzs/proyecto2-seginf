@@ -11,7 +11,7 @@
 
 Orden real de ejecución: 01 → 02 → (03 y 04 en paralelo) → 05 → 06.
 
-## Qué debes poder explicar
+## Qué demuestra cada ataque
 
 - **Por qué la víctima cambia de gateway**: sin eso no hay nadie "en medio".
 - **`-addext subjectAltName`**: los clientes modernos ignoran el CN.

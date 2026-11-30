@@ -15,7 +15,7 @@ Todos los scripts corren en **parrot**. Orden estricto:
 
 05 y 06 son excluyentes con 02: cada uno levanta su propio AP.
 
-## Qué debes poder explicar de cada uno
+## Qué demuestra cada paso
 
 - **01**: por qué `nmcli device set managed no` y por qué `ip link set down` antes de renombrar.
 - **02**: por qué se detiene `wpa_supplicant.service` y por qué el ciclo down/up.

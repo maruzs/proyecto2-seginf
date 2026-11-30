@@ -28,7 +28,7 @@ bash scripts_ejercicios/ejercicio3/gw/02-verify.sh
 | Command injection | CWE-78 | `filter_var` + `escapeshellarg` | `61c75cc` |
 | IDOR | CWE-639 | comprobación de rol admin | `0d587ce` |
 
-## Qué debes poder explicar
+## Qué demuestra cada corrección
 
 - Por qué filtrar comillas no arregla la SQLi y separar código/datos sí.
 - Por qué para XSS se escapa en **salida** y no se borra en entrada.

@@ -1,8 +1,8 @@
 # Registro de evidencia
 
-> Índice único de toda la evidencia del proyecto. Cada archivo de `evidencias/` debe tener
-> una fila aquí: qué demuestra, en qué ejercicio se usa y su hash.
-> En el informe se cita el ID (E1-03), no el nombre del archivo.
+> Índice único de la evidencia del proyecto. Cada archivo de `evidencias/` tiene una fila con
+> lo que demuestra, el ejercicio al que pertenece y su hash. El informe cita el identificador
+> (por ejemplo E1-03), no el nombre del archivo.
 
 ## Convención
 

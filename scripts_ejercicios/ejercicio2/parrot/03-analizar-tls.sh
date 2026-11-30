@@ -11,7 +11,7 @@ export PATH="$PATH:/usr/sbin:/sbin"
 # Captura del trafico cifrado
 sudo timeout 25 tcpdump -i enp0s8 -s0 -w /home/user/lab/mitm-tls.pcap "tcp port 443" >/dev/null 2>&1 &
 sleep 2
-echo "Capturando 25 s. Ejecuta el POST por HTTPS en la victima."
+echo "Capturando 25 s. Lanzar el POST por HTTPS en la victima."
 sleep 26
 
 # tls.record.content_type: 20 change_cipher_spec, 22 handshake, 23 app data.
