@@ -4,7 +4,6 @@
 |---|---|---|---|
 | 01 | `gw/01-poc.sh` | gw | los 5 PoC contra el estado vulnerable |
 | 02 | `gw/02-verify.sh` | gw | los mismos 5 contra la versión parcheada |
-| 03 | `host/01-generar-informe.sh` | host | genera DOCX y PDF del informe |
 
 ## Cómo se demuestra el antes/después
 

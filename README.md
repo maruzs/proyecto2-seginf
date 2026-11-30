@@ -1,86 +1,61 @@
-# Proyecto Unidad 2 — Seguridad Informática (2026-2)
+# Auditoría y hardening: red inalámbrica, MITM y seguridad web
 
-Repositorio de trabajo del proyecto: auditoría y hardening de red inalámbrica, MITM/TLS y
-seguridad en el desarrollo web.
+**Proyecto Unidad 2 — Seguridad Informática 2026-2**
+Mariano Muñoz · Universidad de Talca
 
-## Documentación viva
+Auditoría de seguridad sobre un laboratorio propio y aislado, en tres frentes: una red
+inalámbrica levantada con hostapd, un ataque Man-in-the-Middle con su defensa en TLS, y la
+auditoría de una aplicación web deliberadamente vulnerable con su remediación en código.
 
-| Archivo | Para qué |
+## Entregables
+
+| Qué | Dónde |
 |---|---|
-| [docs/BITACORA.md](docs/BITACORA.md) | Qué se hizo, cuándo y por qué (decisiones) |
-| [docs/COMANDOS.md](docs/COMANDOS.md) | Referencia de cada comando y sus flags |
-| [docs/CONCEPTOS.md](docs/CONCEPTOS.md) | Conceptos para la defensa, con flujos |
-| [evidencias/registro_evidencia.md](evidencias/registro_evidencia.md) | Índice de evidencia con IDs y hashes |
+| **Informe técnico** (4 páginas, CVSS y ATT&CK) | [`04-informe/informe.pdf`](04-informe/informe.pdf) |
+| **Evidencia** (capturas, pcaps y tabla de tiempos) | [`evidencias/`](evidencias/) |
+| **Índice de evidencia** con identificadores | [`evidencias/registro_evidencia.md`](evidencias/registro_evidencia.md) |
+| **Video demostrativo** | pendiente de enlace |
 
-## Cómo está organizado
-
-```
-lab/
-├── plan-8h.md              Cronograma de la sesión larga y líneas de corte
-├── RED.md                  Topología, IPs y nombres de interfaces (lo llenas tú)
-├── scope.md                Alcance autorizado (se cita en el informe)
-├── bitacora/               Tu registro de cada bloque: comando, por qué, salida, interpretación
-│   ├── 00-plantilla.md
-│   ├── 01-wifi.md
-│   ├── 02-mitm.md
-│   └── 03-web.md
-├── evidencias/             Capturas, pcaps y manifiesto con hashes
-├── 01-wifi/                Configs de hostapd/wpa_supplicant, capturas, scripts propios
-├── 02-mitm/                Capturas HTTP/TLS, configs de nginx/dnsmasq
-├── 03-web/                 Fork de DVWA con el baseline vulnerable y un commit por fix
-└── 04-informe/             Informe PTES, tabla de hallazgos y banco de preguntas de defensa
-```
-
-## Convención de commits
-
-Mensajes en inglés, imperativo, con alcance entre paréntesis:
+## Estructura del repositorio
 
 ```
-chore(lab): inicializa repositorio y plantillas
-feat(wifi): captura handshake WPA2 del AP de laboratorio
-feat(wifi): mide ataque de diccionario contra clave debil
-harden(wifi): activa SAE y PMF, demuestra que el deauth falla
-feat(mitm): intercepta credenciales HTTP con ARP spoofing
-fix(sqli): parametriza la consulta de busqueda de usuarios
-fix(xss): escapa la salida del libro de visitas
-docs(report): agrega resumen ejecutivo
+.
+├── 01-wifi/            Configuraciones de hostapd/wpa_supplicant, scripts y capturas
+├── 02-mitm/            Sitio HTTP/HTTPS, certificado, dnsmasq y capturas del ataque
+├── 03-web/app/         DVWA: estado vulnerable y una corrección por commit
+├── 04-informe/         Informe de auditoría en PDF
+├── evidencias/         Capturas por ejercicio e índice con hashes
+├── scripts_ejercicios/ Scripts ordenados por ejercicio y máquina, con parámetros explicados
+└── setup.md            Construcción del laboratorio (VMs, redes, acceso)
 ```
 
-Para el Ej.3, el historial debe mostrar: **un commit con la app vulnerable tal cual** (etiqueta
-`vulnerable-baseline`) y luego **un commit por corrección**. Nunca un único commit final.
+## Cómo se reproduce
 
-## Convención de evidencia
+1. [`setup.md`](setup.md) describe el laboratorio: máquinas virtuales, red interna y acceso.
+2. [`scripts_ejercicios/README.md`](scripts_ejercicios/README.md) indica el orden de ejecución
+   de cada ejercicio y la máquina donde corre cada script.
 
-| Tipo | Dónde | Nombre |
+Cada script lleva en su cabecera la máquina, el orden, los prerrequisitos y el resultado
+esperado. Los scripts no reemplazan la explicación: cada comando tiene sus parámetros
+comentados.
+
+## Ejercicio 3: antes y después
+
+El estado vulnerable de la aplicación está en el commit `e531814`. Cada remediación es un
+commit independiente:
+
+| Vulnerabilidad | Corrección | Commit |
 |---|---|---|
-| Captura de pantalla | `evidencias/ej1/` | `01-handshake-capturado.png` |
-| Pcap / captura | `01-wifi/capturas/` | `wpa2-handshake.pcap` |
-| Salida de terminal | `evidencias/ej1/` | `02-hashcat-salida.txt` |
-| Config usada | `01-wifi/configs/` | `hostapd-wpa2.conf` |
+| Inyección SQL | consulta parametrizada | `989894f` |
+| XSS reflejado | escape de salida | `8db4f67` |
+| XSS almacenado | escape en el renderizado | `f376542` |
+| Inyección de comandos | validación y `escapeshellarg` | `61c75cc` |
+| IDOR / autorización | comprobación de rol en el servidor | `0d587ce` |
 
-Cada archivo de evidencia se registra en `evidencias/MANIFEST.md` con su hash SHA-256 y una línea
-de qué demuestra. Eso es lo que convierte una carpeta de imágenes en una cadena de evidencia.
+La verificación posterior a las correcciones está en `evidencias/ej3/E3-08-verificacion-post-fix.png`.
 
-## Estado
+## Alcance y ética
 
-| Bloque | Estado |
-|---|---|
-| Andamiaje del repo | listo (plantillas creadas) |
-| Fase 0: infraestructura | lista (3 VMs, `intnet-lab`, gw con NAT, snapshots `pre-lab-*-ok`) |
-| Ej.1 WiFi | pendiente |
-| Ej.2 MITM/TLS | pendiente |
-| Ej.3 Web | pendiente |
-| Ej.4 Informe | pendiente |
-| Video | pendiente |
-| Defensa simulada | pendiente |
-
-Actualiza esta tabla al cerrar cada bloque: te sirve para saber qué falta sin releer nada.
-
-## Arranque
-
-```bash
-git add -A
-git commit -m "chore(lab): inicializa repositorio y plantillas"
-```
-
-Luego abrir `plan-8h.md` y empezar por el pre-flight.
+Todas las pruebas se ejecutaron sobre activos propios: máquinas virtuales en una red interna
+aislada de VirtualBox y un punto de acceso levantado sobre radios virtuales. No se atacó
+ninguna red ni dispositivo de terceros.
