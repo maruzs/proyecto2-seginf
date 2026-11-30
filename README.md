@@ -14,7 +14,7 @@ auditoría de una aplicación web deliberadamente vulnerable con su remediación
 | **Informe técnico** (4 páginas, CVSS y ATT&CK) | [`04-informe/informe.pdf`](04-informe/informe.pdf) |
 | **Evidencia** (capturas, pcaps y tabla de tiempos) | [`evidencias/`](evidencias/) |
 | **Índice de evidencia** con identificadores | [`evidencias/registro_evidencia.md`](evidencias/registro_evidencia.md) |
-| **Video demostrativo** | pendiente de enlace |
+| **Video demostrativo** | [youtu.be/BLvZiNN76CE](https://youtu.be/BLvZiNN76CE) |
 
 ## Estructura del repositorio
 
