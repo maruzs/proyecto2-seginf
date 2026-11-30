@@ -35,6 +35,15 @@ def bullet(text):
     for r in p.runs: r.font.size = Pt(9.5)
     return p
 
+def fig(path, caption, width=16):
+    doc.add_picture(path, width=Cm(width))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p = doc.add_paragraph()
+    r = p.add_run(caption); r.italic = True; r.font.size = Pt(8)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_after = Pt(8)
+    return p
+
 def shade(cell, color="1F3B57"):
     tcPr = cell._tc.get_or_add_tcPr()
     shd = OxmlElement('w:shd'); shd.set(qn('w:fill'), color)
@@ -89,7 +98,7 @@ r.font.size = Pt(9)
 h('1. Resumen ejecutivo')
 para('Se auditó un laboratorio propio compuesto por una red inalámbrica de laboratorio, un segmento de red con un gateway y una víctima, y una aplicación web deliberadamente vulnerable (DVWA). El trabajo siguió el ciclo de un pentest profesional: reconocimiento, explotación controlada, evaluación de impacto, remediación y verificación de la remediación.')
 para('Los tres riesgos más relevantes son: (1) la red inalámbrica con una contraseña débil, cuya clave se recuperó en 7 segundos a partir de un handshake capturado; (2) la ausencia de protecciones de capa 2, que permitió envenenar ARP y leer credenciales de una aplicación que viajaba en HTTP; y (3) cinco vulnerabilidades en la aplicación web, entre ellas una inyección SQL que expuso las contraseñas de todos los usuarios.')
-para('Se registraron 9 hallazgos: 2 críticos, 4 altos y 3 medios. Las cinco vulnerabilidades web fueron corregidas y verificadas en el mismo repositorio, con un commit por corrección; las de red quedaron mitigadas con WPA3-SAE, PMF, aislamiento de clientes y una contraseña de alta entropía, cuya eficacia se comprobó repitiendo los ataques.')
+para('Se registraron 9 hallazgos: 4 altos y 5 medios, ninguno crítico, ordenados por severidad. Las cinco vulnerabilidades web fueron corregidas y verificadas en el mismo repositorio, con un commit por corrección; las de red quedaron mitigadas con WPA3-SAE, PMF, aislamiento de clientes y una contraseña de alta entropía, cuya eficacia se comprobó repitiendo los ataques.')
 
 # ---------------- 2. Alcance ----------------
 h('2. Alcance y metodología')
@@ -101,28 +110,35 @@ para('Limitaciones declaradas: las radios son virtuales, por lo que la comparaci
 # ---------------- 3. Hallazgos ----------------
 h('3. Hallazgos')
 table(['ID','Hallazgo','OWASP','CWE','CVSS 3.1','Sev.','Estado'],
-[['H-01','Clave WPA2-PSK débil recuperable offline','A02','CWE-521','6.5','Media','Corregido'],
- ['H-02','ARP spoofing sin protección de capa 2','A01','CWE-300','8.1','Alta','Mitigado'],
+[['H-05','Inyección SQL en búsqueda de usuarios','A03','CWE-89','8.8','Alta','Corregido'],
+ ['H-07','Inyección de comandos en ping','A03','CWE-78','8.8','Alta','Corregido'],
+ ['H-02','ARP spoofing y DNS spoofing sin protección','A01','CWE-300','8.1','Alta','Mitigado'],
  ['H-03','Credenciales transmitidas por HTTP','A02','CWE-319','7.5','Alta','Corregido'],
- ['H-04','AP en modo transición WPA3/WPA2 (downgrade)','A02','CWE-757','5.9','Media','Corregido'],
- ['H-05','Inyección SQL en búsqueda de usuarios','A03','CWE-89','8.8','Crítica','Corregido'],
- ['H-06','XSS reflejado y almacenado','A03','CWE-79','6.1','Media','Corregido'],
- ['H-07','Inyección de comandos en ping','A03','CWE-78','8.8','Crítica','Corregido'],
+ ['H-01','Clave WPA2-PSK débil recuperable offline','A02','CWE-521','6.5','Media','Corregido'],
  ['H-08','Falta de control de autorización (IDOR)','A01','CWE-639','6.5','Media','Corregido'],
+ ['H-06','XSS reflejado y almacenado','A03','CWE-79','6.1','Media','Corregido'],
+ ['H-04','AP en modo transición WPA3/WPA2 (downgrade)','A02','CWE-757','5.9','Media','Corregido'],
  ['H-09','Contraseñas almacenadas con MD5 sin salt','A02','CWE-916','5.9','Media','Pendiente']],
  widths=[1.2,5.3,1.6,1.9,1.5,1.3,1.9])
 
+para('La tabla está ordenada por severidad (CVSS descendente). El detalle se agrupa por dominio técnico —red, tránsito y aplicación— para facilitar la lectura del informe.')
 para('')
 para('H-01 · Clave WPA2-PSK débil', bold=True)
 para('El handshake de 4 vías del AP de laboratorio se capturó con airodump-ng tras un deauth controlado. Con un diccionario de 200.000 candidatas, la clave "lab12345" se recuperó en 7 segundos: 12.573 k/s con aircrack y 12.482 H/s con hashcat modo 22000 sobre CPU. Impacto: un tercero dentro del alcance de radio entra a la red y, con ello, a todo lo que no tenga cifrado propio. Evidencia: E1-01 a E1-07.')
-para('H-02 · ARP spoofing y MITM', bold=True)
+fig('../evidencias/ej1/E1-06-aircrack-key-found.png',
+    'Figura 1. Recuperación de la clave WPA2 del laboratorio con aircrack-ng (E1-06).')
+para('H-02 · ARP spoofing, DNS spoofing y MITM', bold=True)
 para('Se envenenaron las tablas ARP de la víctima y del gateway con arpspoof en ambos sentidos, verificando que la víctima resolvía 10.10.10.1 hacia la MAC del atacante. Con el reenvío de paquetes activo, el ataque es transparente para el usuario. Además se ejecutó DNS spoofing: con la consulta interceptada, la víctima resolvió intranet.lab a la IP del atacante y recibió un sitio falso, mientras la barra de direcciones seguía mostrando el dominio legítimo; al detener el ataque, la resolución volvió sola al gateway. Impacto: interceptación, suplantación de servicios y captura de credenciales. Evidencia: E2-01, E2-02, E2-09a y E2-09b.')
 para('H-03 · Credenciales en claro por HTTP', bold=True)
 para('Un POST de login sobre HTTP expuso "username=vboxuser&password=ClaveDePrueba123" en el archivo de captura. El mismo POST sobre HTTPS solo mostró registros TLS de tipo handshake y Application Data, sin contenido legible; el cliente rechazó el certificado autofirmado y el servidor envió HSTS con max-age=300. Evidencia: E2-03 a E2-06 y E2-08.')
+fig('../evidencias/ej2/E2-03-http-credenciales.png',
+    'Figura 2. Credenciales capturadas en claro sobre HTTP (tshark y xxd, E2-03).')
 para('H-04 · Modo transición como puerta trasera', bold=True)
 para('Con el AP en WPA3-SAE, el intento de diccionario no produjo material crackeable (hcxpcapngtool: no hashes written), lo que confirma la propiedad de SAE. Sin embargo, al habilitar el modo transición, un cliente WPA2 se asoció y su handshake se crackeó con la misma lista. Impacto: activar WPA3 pero aceptar WPA2 anula la protección. Evidencia: E1-09b, E1-10a y E1-10b.')
 para('H-05 a H-08 · Aplicación web', bold=True)
 para('En DVWA se explotaron cinco vulnerabilidades: inyección SQL con UNION que expuso usuarios y hashes MD5; XSS reflejado y almacenado con ejecución de script en el navegador; inyección de comandos que ejecutó "id" como www-data; y un bypass de autorización donde un usuario sin rol de administrador obtuvo los datos de todos los usuarios. Evidencia: E3-01.')
+fig('../evidencias/ej3/E3-01-poc-5-vulnerabilidades.png',
+    'Figura 3. Los cinco PoC contra el estado vulnerable de la aplicación (E3-01).')
 para('H-09 · MD5 para contraseñas', bold=True)
 para('La tabla users almacena hashes MD5 sin salt, verificables con tablas públicas. Queda pendiente de corrección por requerir migración de credenciales.')
 
